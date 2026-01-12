@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Soorya's Smart Laundry Service</title>
+  <style>
+    /* GLOBAL STYLES */
+    :root{
+      --primary:#1976d2;
+      --primary-dark:#1565c0;
+      --bg-grad-left:#e3f2fd;
+      --bg-grad-right:#f9fbe7;
+      --text:#333;
+      --card:#ffffff;
+      --muted:#eeeeee;
+      --accent:#81c784;
+      --accent-2:#64b5f6;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background: linear-gradient(to right, var(--bg-grad-left), var(--bg-grad-right));
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* NAVBAR */
+    .navbar{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:14px 24px;
+      background: var(--primary);
+      color:#fff;
+    }
+    .navbar h1{
+      margin:0;
+      font-size:24px;
+      letter-spacing:0.3px;
+    }
+    .navbar ul{
+      list-style:none;
+      display:flex;
+      gap:20px;
+      margin:0;
+      padding:0;
+    }
+    .navbar ul li{
+      cursor:pointer;
+      transition: transform 0.25s ease, text-decoration-color 0.25s ease;
+    }
+    .navbar ul li:hover{
+      transform: scale(1.06);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* HEADER */
+    .header{
+      text-align:center;
+      padding:40px 20px;
+      background: linear-gradient(45deg, var(--accent-2), var(--accent));
+      color:#fff;
+      animation: fadeIn 1.4s ease-in-out both;
+    }
+    .header .title{
+      margin-top:10px;
+      font-size:32px;
+      font-weight:bold;
+      line-height:1.25;
+    }
+    @keyframes fadeIn{
+      from{opacity:0; transform: translateY(-16px)}
+      to{opacity:1; transform: translateY(0)}
+    }
+
+    /* SERVICES */
+    .services{
+      display:flex;
+      justify-content:center;
+      align-items:stretch;
+      gap:24px;
+      padding:40px 20px;
+      flex-wrap:wrap;
+    }
+    .service-box{
+      width:220px;
+      min-height:170px;
+      border-radius:12px;
+      background: var(--card);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      text-align:center;
+      padding:18px 16px;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .service-box:hover{
+      transform: translateY(-8px);
+      background:#c8e6c9;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+    }
+    .service-box img{
+      width:64px;
+      height:64px;
+      object-fit:cover;
+      margin: 0 auto 12px;
+    }
+    .service-box .label{
+      font-weight:600;
+      letter-spacing:0.3px;
+    }
+
+    /* ABOUT */
+    .about-box{
+      width:90%;
+      max-width:900px;
+      margin: 20px auto 40px;
+      background:#fff;
+      border:2px solid #333;
+      border-radius:12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      overflow:hidden;
+    }
+    .about-box .media{
+  /* remove fixed height so image can fit fully */
+  overflow:hidden;
+}
+.about-box .media img{
+  width:60%;        /* shrink image to 60% of box width */
+  height:auto;      /* keep aspect ratio */
+  display:block;
+  margin: 0 auto;   /* center the image */
+  border-radius:12px;
+}
+    .about-box .content{
+      padding:20px;
+    }
+    .about-box p{
+      text-align:justify;
+      font-size:18px;
+      margin:0;
+    }
+
+    /* BOOKING */
+    .booking{
+      width:90%;
+      max-width:700px;
+      margin: 20px auto 40px;
+      background:#f1f8e9;
+      border-radius:12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      padding:26px 22px;
+    }
+    .booking h2{
+      text-align:center;
+      margin:0 0 20px;
+    }
+    .booking form{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .booking input,
+    .booking select,
+    .booking button{
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-size:16px;
+      outline:none;
+    }
+    .booking input:focus,
+    .booking select:focus{
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(25,118,210,0.15);
+    }
+    .booking button{
+      background: var(--primary);
+      color:#fff;
+      cursor:pointer;
+      transition: background 0.25s ease, transform 0.15s ease;
+    }
+    .booking button:hover{
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    .footer{
+      text-align:center;
+      padding:20px;
+      background: var(--muted);
+      font-size:16px;
+      margin-top: 20px;
+    }
+
+    /* LAYOUT LINKS */
+    .section{
+      scroll-margin-top: 84px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width:600px){
+      .navbar h1{font-size:20px}
+      .service-box{width:100%}
+      .about-box{width:92%}
+      .booking{width:92%}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <h1>Soorya's Smart Laundry</h1>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#booking">Booking</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HEADER -->
+  <header id="home" class="header section">
+    <img src="./vit_logo.png" alt="VIT logo" height="100" style="margin:0 auto 10px"/>
+    <div class="title">Smart Laundry Service — Fresh Clothes, Happy You (Even in VIT!)</div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services" class="services section" aria-label="Services">
+    <div class="service-box">
+      <img src="./washing.png" alt="Wash icon"/>
+      <div class="label">Wash</div>
+    </div>
+
+    <div class="service-box">
+      <!-- Placeholder icon for Iron -->
+      <img src="./iron.png" alt="Iron icon"/>
+      <div class="label">Iron</div>
+    </div>
+
+    <div class="service-box">
+      <!-- Placeholder icon for Dry Clean -->
+      <img src="./dry clean.png" alt="Dry Clean icon"/>
+      <div class="label">Dry Clean</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about-box section" aria-label="About us">
+    <div class="media">
+      <img src="./wasmach.jfif" alt="Laundry machine"/>
+    </div>
+    <div class="content">
+      <p>
+        Welcome to <strong>Soorya's Smart Laundry Service</strong>. We provide fast, affordable, and high-quality
+        washing, ironing, and dry-cleaning with hostel pickup and delivery service. Our mission is to make your hostel
+        life easier with fresh, clean clothes delivered right to your Hostel Entrance. Book your laundry today and
+        experience the convenience. Make your VIT hostel life better with us!
+      </p>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking" class="booking section" aria-label="Booking form">
+    <h2>Book Your Laundry</h2>
+    <form onsubmit="event.preventDefault(); alert('Thanks! Your laundry booking request has been received.');">
+      <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" required />
+      <input type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number" required />
+      <input type="text" name="regno" placeholder="VIT Registration No." aria-label="VIT Registration No." required />
+      <input type="text" name="hostel" placeholder="Hostel Block" aria-label="Hostel Block" required />
+      <select name="service" aria-label="Select Service" required>
+        <option value="">Select Service</option>
+        <option value="wash">Wash</option>
+        <option value="iron">Iron</option>
+        <option value="dryclean">Dry Clean</option>
+      </select>
+      <input type="date" name="date" aria-label="Booking date" required />
+      <button type="submit">Book Now</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="footer section" aria-label="Footer">
+    Contact: 98765 43210 | Chennai, India<br/>
+    © 2026 Soorya's Smart Laundry Service. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
